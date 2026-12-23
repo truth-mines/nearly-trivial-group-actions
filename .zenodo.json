@@ -1,0 +1,54 @@
+{
+  "title": "Bounded Groups of Finite-Rank Perturbations: Near Triviality, Uniform Rank Bounds, and Spaces Without c0 (Lean 4)",
+  "description": "Standalone MIT-licensed Lean 4.35.0 formalization over Mathlib resolving Problem 8.10 of Ferenczi and Rosendal (Duke Math. J. 162, 2013), eliminating the unresolved branch in their Theorem 5.8 / 5.11, and characterizing Banach spaces containing no copy of c0 via bounded SOT-closed and SOT-discrete subgroups of finite-rank perturbations (resolving Antunes-Ferenczi-Grivaux-Rosendal Question 8.4, Cabello Sanchez-Ferenczi-Randrianantoanina Problems 5.6-5.7, and Antunes-Beanland Question 5.1).",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Tanaka, Toru",
+      "orcid": "0009-0000-1892-9641"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "Banach space",
+    "finite-rank perturbation",
+    "nearly trivial group action",
+    "strong operator topology",
+    "c0 embedding",
+    "isometry group"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1215/00127094-2322898",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.2140/pjm.2019.301.31",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s40863-021-00234-3",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1515/conop-2022-0125",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.4064/sm-17-2-151-164",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.4064/sm-37-1-13-36",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}

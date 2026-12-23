@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "NearlyTrivialGroupActions.exists_isCompl_of_finrank_range_le",
+    "NearlyTrivialGroupActions.tfae_not_containsC0",
+    "NearlyTrivialGroupActions.containsC0_iff_exists_infinite_isSOTDiscrete",
+    "NearlyTrivialGroupActions.actsNearlyTrivially_of_reflexive",
+    "NearlyTrivialGroupActions.finite_of_isSOTDiscrete_of_reflexive",
+    "NearlyTrivialGroupActions.isometryGroup_actsNearlyTrivially"
+  ],
+  "definition_names": [
+    "NearlyTrivialGroupActions.IsBoundedGroup",
+    "NearlyTrivialGroupActions.IsFiniteRankPerturbation",
+    "NearlyTrivialGroupActions.IsScalarPlusFiniteRank",
+    "NearlyTrivialGroupActions.IsSOTClosed",
+    "NearlyTrivialGroupActions.IsSOTDiscrete",
+    "NearlyTrivialGroupActions.ActsNearlyTrivially",
+    "NearlyTrivialGroupActions.ContainsC0",
+    "NearlyTrivialGroupActions.isometryGroup"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

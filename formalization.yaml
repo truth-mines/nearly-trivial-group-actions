@@ -1,0 +1,241 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "Bounded Groups of Finite-Rank Perturbations: Near Triviality, Uniform Rank Bounds, and a Characterization of Banach Spaces Without c₀ (Ferenczi–Rosendal Problem 8.10 and AFGR Question 8.4)"
+  description: >-
+    Standalone Lean 4.35.0 formalization over Mathlib proving two main theorems and their
+    corollaries on bounded automorphism groups of real or complex Banach spaces, assuming neither
+    separability nor reflexivity.
+    First (`exists_isCompl_of_finrank_range_le`), on any real or complex normed space (not
+    necessarily complete), every bounded subgroup `G ≤ GL(X)` whose elements satisfy
+    `rank(g - 1) ≤ R` decomposes `X = F ⊕ H` with `F` `G`-invariant of dimension at most `2R`,
+    `H` closed, and `g x = x` for all `g ∈ G` and `x ∈ H`. This resolves Problem 8.10 of
+    V. Ferenczi and C. Rosendal (*Duke Math. J.* 162 (2013), 1771–1831).
+    Second (`tfae_not_containsC0` and `containsC0_iff_exists_infinite_isSOTDiscrete`), for any
+    real or complex Banach space `X`, the following four conditions are equivalent:
+    (1) `X` contains no subspace isomorphic to `c₀`;
+    (2) every bounded SOT-closed subgroup of `GL(X)` whose elements are scalar-plus-finite-rank
+    acts nearly trivially on `X`;
+    (3) every bounded SOT-closed subgroup of `GL_f(X)` acts nearly trivially on `X`; and
+    (4) every bounded SOT-discrete subgroup of `GL_f(X)` is finite.
+    In particular, on any reflexive Banach space every bounded SOT-closed subgroup of `GL_f(X)`
+    acts nearly trivially (`actsNearlyTrivially_of_reflexive`, eliminating the unresolved branch
+    `X₁ ≠ 0` in Ferenczi–Rosendal Theorem 5.8 / published Theorem 5.11) and every bounded
+    SOT-discrete subgroup of `GL_f(X)` is finite (`finite_of_isSOTDiscrete_of_reflexive`). This
+    resolves Question 8.4 of L. Antunes, V. Ferenczi, S. Grivaux, and C. Rosendal (*Pacific J.
+    Math.* 301 (2019), 31–54), Problems 5.6 and 5.7 of F. Cabello Sánchez, V. Ferenczi, and
+    B. Randrianantoanina (*São Paulo J. Math. Sci.* 16 (2022), 406–458), and Question 5.1 of
+    L. Antunes and K. Beanland (*Concrete Operators* 9 (2022), 19–40).
+    Finally (`isometryGroup_actsNearlyTrivially`), if `X` contains no copy of `c₀` and every
+    surjective linear isometry of `X` is a scalar plus a finite-rank operator, then the full
+    isometry group acts nearly trivially on `X`.
+    Scope boundary: sharpness examples (boundedness, SOT-closedness, and `2R - 1` optimality) and
+    external literature corollaries citing Ferenczi–Rosendal Theorem 6.6 or Proposition 7.5 are
+    expository context and are not formalized here.
+    `Solution.lean` matches `Challenge.lean` (8 audited definitions and 6 audited theorems) in
+    Lean 4.35.0 under the MIT license across 34 internal modules under
+    `NearlyTrivialGroupActionsImpl/` with zero `sorry` outside Challenge.lean, zero
+    `native_decide`, zero `_private` constants in Challenge.lean, and strictly the three standard
+    Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - math.FA
+  msc2020:
+    - "46B04"
+    - "46B03"
+    - "46B20"
+    - "46B10"
+sources:
+  - title: "Near triviality of bounded groups of finite-rank perturbations and characterization of spaces without c₀ (TruthMines/NearlyTrivialGroupActions and DiscreteGroupsOfFiniteRankPerturbations)"
+    type: other
+    id: "https://github.com/tomato414941/truth-mines/tree/3fe9670e3bb4f0e222c67e001332a152655789fc/TruthMines/NearlyTrivialGroupActions"
+    location: "GitHub repository tomato414941/truth-mines, commit 3fe9670e3bb4f0e222c67e001332a152655789fc (2026-12-22)"
+    authors:
+      - Toru Tanaka
+    relationship: adapts
+    author_endorsement: participated
+    note: >-
+      Earlier pinned Lean 4.35.0 development by the same human sponsor and maintainer (Toru Tanaka,
+      ORCID 0009-0000-1892-9641) presenting the machine-checked proofs in
+      `TruthMines.NearlyTrivialGroupActions.Main` and
+      `TruthMines.DiscreteGroupsOfFiniteRankPerturbations.Main`. This standalone submission adapts
+      that upstream development by carrying forward the exact 34-module transitive import closure
+      into the standalone `NearlyTrivialGroupActionsImpl` library under MIT licensing and isolating
+      the 8 audited definitions and 6 headline theorems in `Challenge.lean` for Palomar Comparator
+      verification (also documented in `related_formalizations`).
+  - title: "Bounded Groups of Finite-Rank Perturbations: Near Triviality, Uniform Rank Bounds, and a Characterization of Banach Spaces Containing No Copy of c₀"
+    type: other
+    id: "https://github.com/tomato414941/truth-mines/tree/24e2086f846640b11d0d1b518abb9c5a6302aad1/papers/nearly-trivial-group-actions"
+    location: "Companion LaTeX manuscript in tomato414941/truth-mines, commit 24e2086f846640b11d0d1b518abb9c5a6302aad1 (2026-12-23)"
+    authors:
+      - Toru Tanaka
+    relationship: other
+    author_endorsement: participated
+    note: >-
+      Companion mathematical manuscript prepared alongside the upstream Lean 4 formalization by the
+      same human sponsor and submitter (Toru Tanaka, ORCID 0009-0000-1892-9641).
+  - title: "On isometry groups and maximal symmetry"
+    type: paper
+    id: "doi:10.1215/00127094-2322898"
+    location: "Duke Mathematical Journal 162(10) (2013), 1771-1831 (arXiv:1106.5020), Definition 3.6, Theorem 5.8 (published 5.11), and Problem 8.10"
+    authors:
+      - Valentin Ferenczi
+      - Christian Rosendal
+    relationship: background
+    note: >-
+      Defines nearly trivial group actions (Definition 3.6), poses Problem 8.10 on bounded groups
+      with uniformly bounded perturbation rank, and proves Theorem 5.8 / 5.11 leaving open the
+      second branch `X₁ ≠ 0` on separable reflexive spaces.
+  - title: "Light groups of isomorphisms of Banach spaces and invariant LUR renormings"
+    type: paper
+    id: "doi:10.2140/pjm.2019.301.31"
+    location: "Pacific Journal of Mathematics 301(1) (2019), 31-54 (arXiv:1711.03482), Question 8.4"
+    authors:
+      - Leandro Antunes
+      - Valentin Ferenczi
+      - Sophie Grivaux
+      - Christian Rosendal
+    relationship: background
+    note: >-
+      Poses Question 8.4 asking whether every Banach space admitting an infinite bounded
+      SOT-discrete subgroup of `GL_f(X)` contains a copy of `c₀` (and in particular whether any
+      reflexive space can admit such a group).
+  - title: "On Mazur rotations problem and its multidimensional versions"
+    type: paper
+    id: "doi:10.1007/s40863-021-00234-3"
+    location: "São Paulo Journal of Mathematical Sciences 16(1) (2022), 406-458 (arXiv:2012.08344), Problems 5.6 and 5.7"
+    authors:
+      - Félix Cabello Sánchez
+      - Valentin Ferenczi
+      - Beata Randrianantoanina
+    relationship: background
+    note: >-
+      Restates the bounded discrete finite-rank perturbation problem as Problems 5.6 and 5.7.
+  - title: "Surjective isometries on Banach sequence spaces: A survey"
+    type: paper
+    id: "doi:10.1515/conop-2022-0125"
+    location: "Concrete Operators 9(1) (2022), 19-40 (arXiv:2110.11786), Question 5.1"
+    authors:
+      - Leandro Antunes
+      - Kevin Beanland
+    relationship: background
+    note: >-
+      Restates the open question on infinite bounded SOT-discrete groups of finite-rank
+      perturbations on reflexive Banach spaces as Question 5.1.
+  - title: "On bases and unconditional convergence of series in Banach spaces"
+    type: paper
+    id: "doi:10.4064/sm-17-2-151-164"
+    location: "Studia Mathematica 17(2) (1958), 151-164"
+    authors:
+      - Czesław Bessaga
+      - Aleksander Pełczyński
+    relationship: background
+    note: >-
+      Establishes the characterization of Banach spaces containing `c₀` via weakly unconditionally
+      Cauchy series, used in the internal proof of the `c₀` dichotomy.
+  - title: "On relatively disjoint families of measures, with some applications to Banach space theory"
+    type: paper
+    id: "doi:10.4064/sm-37-1-13-36"
+    location: "Studia Mathematica 37(1) (1970), 13-36"
+    authors:
+      - Haskell P. Rosenthal
+    relationship: background
+    note: >-
+      Establishes Rosenthal's lemma for nonnegative matrices with bounded row sums, formalized
+      internally to construct subspaces isomorphic to `c₀`.
+related_formalizations:
+  - id: https://github.com/tomato414941/truth-mines/tree/3fe9670e3bb4f0e222c67e001332a152655789fc/TruthMines/NearlyTrivialGroupActions
+    relationship: adapts
+    note: >-
+      Upstream Lean 4.35.0 development in tomato414941/truth-mines (commit
+      3fe9670e3bb4f0e222c67e001332a152655789fc), carrying forward all 34 modules in the transitive
+      import closure of `TruthMines.NearlyTrivialGroupActions.Main` and
+      `TruthMines.DiscreteGroupsOfFiniteRankPerturbations.Main` into the standalone
+      `NearlyTrivialGroupActionsImpl` namespace under MIT licensing and exposing the 8 audited
+      definitions and 6 headline theorems in `Challenge.lean` for Palomar Comparator verification.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of all 8 audited definitions and 6 headline
+    theorems in Challenge.lean, with zero `sorry` outside Challenge.lean, zero `native_decide`,
+    zero `_private` constants in Challenge.lean, and strictly the three standard Lean axioms
+    (`propext`, `Classical.choice`, `Quot.sound`). Out of scope: expository sharpness counterexamples
+    (unboundedness, non-SOT-closedness, `2R - 1` lower bound) and downstream external corollaries
+    relying on Ferenczi–Rosendal Theorem 6.6 or Proposition 7.5.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI agent workflows under human sponsorship and supervision by Toru Tanaka materially
+        contributed across all stages: (1) mathematical proof development and initial Lean 4
+        formalization using Claude Opus 5.6 (as recorded in the upstream development repository
+        tomato414941/truth-mines, TruthMines/DiscreteGroupsOfFiniteRankPerturbations and
+        TruthMines/NearlyTrivialGroupActions at commits 7326c57031772dc2446a3acb300e62ce8c8496f7
+        and 3fe9670e3bb4f0e222c67e001332a152655789fc); and (2) Antigravity agent sessions on
+        2026-12-23 carrying out standalone MIT packaging, namespace isolation of the 34-module
+        transitive closure, `Challenge.lean` specification extraction, live citation and Palomar
+        Registry checks, deterministic hygiene auditing, and mechanical preflight verification.
+  notes: >-
+    Lean's kernel (Lean 4.35.0) and Palomar Comparator mechanically verify only the formal Lean
+    proof, checking that all 8 audited definitions and 6 headline theorems in Solution.lean match
+    Challenge.lean using only the permitted standard axioms (`propext`, `Classical.choice`,
+    `Quot.sound`). Literature searches and prior-art checks are not verified by Lean's kernel.
+fidelity:
+  divergences: >-
+    Three modeling and scope details deserve explicit disclosure:
+    (1) Strong operator topology on `GL(X)`: `IsSOTClosed` and `IsSOTDiscrete` express closure and
+    discreteness in `X ≃L[𝕜] X` using the product topology of pointwise convergence on `X → X`
+    via the coercion `g ↦ (g : X → X)`, matching the standard strong operator topology on `GL(X)`.
+    (2) Topological direct sum in `ActsNearlyTrivially`: `X = F ⊕ H` is modeled as `IsCompl F H`
+    with `FiniteDimensional 𝕜 F` and `IsClosed (H : Set X)`; over `ℝ` or `ℂ`, a complementary
+    finite-dimensional subspace and closed subspace automatically form a topological direct sum.
+    (3) Scope and prior-art boundary: sharpness examples (boundedness, SOT-closedness, `2R - 1`)
+    and external corollaries using Ferenczi–Rosendal Theorem 6.6 or Proposition 7.5 are not
+    formalized. Live queries against the Palomar Registry on 2026-12-23 found zero existing entries
+    on Ferenczi–Rosendal Problem 8.10 or Antunes–Ferenczi–Grivaux–Rosendal Question 8.4; exhaustive
+    verification of global priority across all published or unpublished literature is not claimed.
+review:
+  status: unreviewed
+  notes: >-
+    No independent human mathematical peer review has been performed. Toru Tanaka serves as human
+    sponsor and responsible maintainer without claiming human verification of the mathematical
+    proof. Only mechanical Lean 4.35.0 kernel compilation, axiom auditing, zero-_private Challenge
+    checking, and Palomar Comparator verification have been completed on the formal proof.
+alignment:
+  namespace: NearlyTrivialGroupActions
+  statements:
+    - source: "Uniform rank bound (Ferenczi–Rosendal Problem 8.10): bounded subgroup G ≤ GL(X) with rank(g - 1) ≤ R decomposes X = F ⊕ H with dim F ≤ 2R, H closed, and g|_H = id"
+      lean: "NearlyTrivialGroupActions.exists_isCompl_of_finrank_range_le"
+      module: Challenge
+      status: proved
+    - source: "Closed-group characterization of Banach spaces containing no copy of c₀"
+      lean: "NearlyTrivialGroupActions.tfae_not_containsC0"
+      module: Challenge
+      status: proved
+    - source: "Discrete-group characterization (Antunes–Ferenczi–Grivaux–Rosendal Question 8.4): X contains c₀ iff GL_f(X) has an infinite bounded SOT-discrete subgroup"
+      lean: "NearlyTrivialGroupActions.containsC0_iff_exists_infinite_isSOTDiscrete"
+      module: Challenge
+      status: proved
+    - source: "Reflexive Banach spaces (closed groups; eliminates the unresolved branch of Ferenczi–Rosendal Theorem 5.8 / 5.11)"
+      lean: "NearlyTrivialGroupActions.actsNearlyTrivially_of_reflexive"
+      module: Challenge
+      status: proved
+    - source: "Reflexive Banach spaces (discrete groups; AFGR Question 8.4 for reflexive spaces)"
+      lean: "NearlyTrivialGroupActions.finite_of_isSOTDiscrete_of_reflexive"
+      module: Challenge
+      status: proved
+    - source: "Isometry groups: if X contains no copy of c₀ and every surjective linear isometry is scalar + finite rank, then Isom(X) acts nearly trivially"
+      lean: "NearlyTrivialGroupActions.isometryGroup_actsNearlyTrivially"
+      module: Challenge
+      status: proved
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, and Palomar Comparator)."
